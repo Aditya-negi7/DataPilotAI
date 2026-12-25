@@ -1,0 +1,4 @@
+supplier_id,supplier_name,email,country,status
+SUP001,ABC Technologies,abc@mail.com,India,Active
+003,XYZ Corporation,,India,Active
+SUP005,ABC Technology,abc@mail.com,India,Active
