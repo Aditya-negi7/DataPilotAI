@@ -6,6 +6,9 @@ from src.data.validators import validate_dataset
 from src.utils.report import print_validation_report
 from src.data.duplicate_detector import find_duplicate_candidates
 
+from src.ai.prompts import build_duplicate_prompt
+from src.ai.llm import analyze_duplicate
+
 # Define project directories
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -50,6 +53,15 @@ def main():
 
     print("\n========== Analysis Completed ==========")
 
+    prompt = build_duplicate_prompt(
+    "ABC Technologies",
+    "ABC Technology",
+    86.67
+)
+
+    response = analyze_duplicate(prompt)
+
+    print(response)
 
 if __name__ == "__main__":
     main()
