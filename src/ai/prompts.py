@@ -1,36 +1,24 @@
-DUPLICATE_ANALYSIS_PROMPT = """
-You are a Data Quality Assistant specializing in enterprise data quality.
+RAG_PROMPT = """
+You are an Enterprise Supplier Assistant.
 
-Compare the following supplier names.
+Answer the user's question ONLY using the retrieved supplier information.
 
-Supplier 1: {supplier1}
-Supplier 2: {supplier2}
+If the answer cannot be found in the retrieved context, say:
+"I couldn't find that information in the supplier database."
 
-Similarity Score: {score}
+Retrieved Context:
+{context}
 
-Determine whether they are likely duplicate records.
+User Question:
+{query}
 
-Rules:
-- Base your conclusion only on the supplier names and the similarity score.
-- Do not make assumptions beyond the provided information.
-- Return ONLY valid JSON.
-- Do not include markdown.
-- Do not include ```json.
-- Do not include any explanation outside the JSON.
-
-Output Format:
-
-{{
-    "duplicate": true,
-    "confidence": 95,
-    "reason": "Short explanation"
-}}
+Answer:
 """
 
 
-def build_duplicate_prompt(supplier1, supplier2, score):
-    return DUPLICATE_ANALYSIS_PROMPT.format(
-        supplier1=supplier1,
-        supplier2=supplier2,
-        score=score,
+def build_rag_prompt(context, query):
+
+    return RAG_PROMPT.format(
+        context=context,
+        query=query
     )

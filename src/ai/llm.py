@@ -1,17 +1,24 @@
 import os
+import json
 from dotenv import load_dotenv
 import google.generativeai as genai
-import json
-
 
 load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY")
-genai.configure(api_key=api_key)
-model_name = os.getenv("GEMINI_MODEL")
-model = genai.GenerativeModel(model_name)
+
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+model = genai.GenerativeModel(
+    os.getenv("GEMINI_MODEL")
+)
 
 
-def analyze_duplicate(prompt):
+def generate_response(prompt):
+
     response = model.generate_content(prompt)
-    result = json.loads(response.text)
-    return result
+
+    text = response.text.strip()
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return text
