@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import google.generativeai as genai
+import json
 
 
 load_dotenv()
@@ -12,4 +13,5 @@ model = genai.GenerativeModel(model_name)
 
 def analyze_duplicate(prompt):
     response = model.generate_content(prompt)
-    return response.text
+    result = json.loads(response.text)
+    return result

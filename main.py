@@ -60,8 +60,9 @@ def main():
 )
 
     response = analyze_duplicate(prompt)
-
-    print(response)
+    print(response["duplicate"])
+    print(response["confidence"])
+    print(response["reason"])
 
 if __name__ == "__main__":
     main()
