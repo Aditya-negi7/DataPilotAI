@@ -11,7 +11,6 @@ model = genai.GenerativeModel(
     os.getenv("GEMINI_MODEL")
 )
 
-
 def generate_response(prompt):
 
     response = model.generate_content(prompt)

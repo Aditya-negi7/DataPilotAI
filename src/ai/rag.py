@@ -14,18 +14,18 @@ def retrieve_context(query):
 
 
 def format_context(results):
-
     documents = results["documents"][0]
     metadatas = results["metadatas"][0]
 
-    context = ""
+    context = "Retrieved Suppliers\n\n"
 
-    for document, metadata in zip(documents, metadatas):
-
+    for i, (document, metadata) in enumerate(zip(documents, metadatas), start=1):
         context += (
-            f"Supplier Name: {document}\n"
-            f"Country: {metadata['country']}\n"
-            f"Status: {metadata['status']}\n\n"
+            f"Supplier #{i}\n"
+            f"-----------------\n"
+            f"Name    : {document}\n"
+            f"Country : {metadata['country']}\n"
+            f"Status  : {metadata['status']}\n\n"
         )
 
     return context

@@ -68,18 +68,32 @@
 #     main()
 
 
-from src.ai.rag import answer_question
+# from src.ai.rag import answer_question
 
 
-def main():
+# def main():
 
-    query = "Which suppliers are from India?"
+#     query = "Which suppliers are from India?"
 
-    answer = answer_question(query)
+#     answer = answer_question(query)
 
-    print("\n===== AI Response =====\n")
-    print(answer)
+#     print("\n===== AI Response =====\n")
+#     print(answer)
 
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
+
+
+from src.agent.graph import graph
+
+initial_state = {
+    "question": "Which suppliers are from India?",
+    "context": "",
+    "answer": ""
+}
+
+result = graph.invoke(initial_state)
+
+print("\n===== FINAL ANSWER =====\n")
+print(result["answer"])
