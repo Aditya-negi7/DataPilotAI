@@ -1,19 +1,29 @@
 import os
 import json
 from dotenv import load_dotenv
-import google.generativeai as genai
+from google import genai
 
 load_dotenv()
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+from src.config import GEMINI_API_KEY, GEMINI_MODEL
 
-model = genai.GenerativeModel(
-    os.getenv("GEMINI_MODEL")
-)
+client = genai.Client(api_key=GEMINI_API_KEY)
 
-def generate_response(prompt):
+MODEL_NAME = os.getenv("GEMINI_MODEL")
 
-    response = model.generate_content(prompt)
+
+def generate_response(prompt: str):
+    """
+    Sends a prompt to Gemini and returns the response.
+
+    If the response is valid JSON, return a Python dictionary.
+    Otherwise, return plain text.
+    """
+
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=prompt,
+    )
 
     text = response.text.strip()
 

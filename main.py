@@ -88,9 +88,10 @@
 from src.agent.graph import graph
 
 initial_state = {
-    "question": "Which suppliers are from India?",
+    "question": "Compare ABC Technologies and ABC Technology",
     "context": "",
-    "answer": ""
+    "answer": "",
+    "intent": "",
 }
 
 result = graph.invoke(initial_state)

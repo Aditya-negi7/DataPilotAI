@@ -24,9 +24,9 @@ def format_context(results):
             f"Supplier #{i}\n"
             f"-----------------\n"
             f"Name    : {document}\n"
-            f"Country : {metadata['country']}\n"
-            f"Status  : {metadata['status']}\n\n"
-        )
+            f"Country : {metadata.get('country', 'Unknown')}\n"
+            f"Status  : {metadata.get('status', 'Unknown')}\n\n"
+)
 
     return context
 

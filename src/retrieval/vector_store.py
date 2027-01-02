@@ -16,7 +16,7 @@ def add_supplier(
     embedding,
     metadata
 ):
-    collection.add(
+    collection.upsert(
         ids=[supplier_id],
         documents=[document],
         embeddings=[embedding],

@@ -2,7 +2,7 @@ supplier_id,supplier_name,email,country,status
 SUP001,ABC Technologies,abc@mail.com,India,Active
 SUP002,Global Tech,global@mail.com,USA,Active
 003,XYZ Corporation,,India,Active
-SUP004,Bright Solutions,bright@mail.com,UK,
+SUP004,Bright Solutions,bright@mail.com,UK,Active
 SUP005,ABC Technology,abc@mail.com,India,Active
-SUP006,Nova Systems,nova@mail.com,,Pending
+SUP006,Nova Systems,nova@mail.com,Pending
 SUP007,ADITYA TECHMEDIA,adi@mail.com,INDIA,Active
